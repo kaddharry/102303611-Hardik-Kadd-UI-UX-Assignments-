@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechFest 2024 - Annual College Technical Festival</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --accent-color: #3498db;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover, 
+        nav a.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Page Content */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+            background: rgba(255, 255, 255, 0.95);
+            margin: 2rem auto;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            max-width: 1000px;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .date-badge {
+            background: var(--secondary-color);
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 1rem 0;
+        }
+
+        /* Button Styles */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        /* Events List */
+        .events-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .event-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .event-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .event-card p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        /* Schedule Table */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .schedule-table th,
+        .schedule-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .schedule-table th {
+            background: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        .schedule-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* FAQ Styles */
+        .faq-item {
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1rem;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            color: var(--primary-color);
+            cursor: pointer;
+            padding: 1rem 0;
+        }
+
+        .faq-answer {
+            color: #666;
+            padding: 0 0 1rem 0;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: background 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">Tech<span>Fest</span> 2024</a>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="events">Events</a></li>
+                    <li><a href="#" class="nav-link" data-page="schedule">Schedule</a></li>
+                    <li><a href="#" class="nav-link" data-page="register">Register</a></li>
+                    <li><a href="#" class="nav-link" data-page="gallery">Gallery</a></li>
+                    <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <div class="hero">
+                <h1>TechFest 2024</h1>
+                <div class="date-badge">March 15-17, 2024</div>
+                <p>Join us for the most exciting technical festival of the year!<br>Experience innovation, competition, and learning.</p>
+                <a href="#" class="btn btn-primary" data-page="register">Register Now</a>
+            </div>
+
+            <h2>About TechFest</h2>
+            <p>TechFest is our annual technical festival that brings together students, professionals, and tech enthusiasts from across the region. This three-day extravaganza features coding competitions, technical workshops, guest lectures, and networking opportunities.</p>
+            
+            <div class="events-list">
+                <div class="event-card">
+                    <h3>Code Wars</h3>
+                    <p>Competitive programming competition for developers of all skill levels.</p>
+                </div>
+                <div class="event-card">
+                    <h3>Robo Race</h3>
+                    <p>Build and race your autonomous robots in this exciting challenge.</p>
+                </div>
+                <div class="event-card">
+                    <h3>AI Hackathon</h3>
+                    <p>48-hour hackathon focusing on artificial intelligence solutions.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Events Page -->
+        <div id="events" class="page">
+            <h2>Competitions & Events</h2>
+            <p>Participate in our diverse range of technical competitions and events:</p>
+            
+            <div class="events-list">
+                <div class="event-card">
+                    <h3>Code Wars</h3>
+                    <p>Individual coding competition with multiple difficulty levels.</p>
+                    <ul>
+                        <li>Duration: 3 hours</li>
+                        <li>Teams: 1-2 members</li>
+                        <li>Prize: $2000</li>
+                    </ul>
+                </div>
+                <div class="event-card">
+                    <h3>Robo Race</h3>
+                    <p>Autonomous robot racing competition.</p>
+                    <ul>
+                        <li>Track length: 50m</li>
+                        <li>Teams: 2-4 members</li>
+                        <li>Prize: $1500</li>
+                    </ul>
+                </div>
+                <div class="event-card">
+                    <h3>AI Hackathon</h3>
+                    <p>Build AI solutions for real-world problems.</p>
+                    <ul>
+                        <li>Duration: 48 hours</li>
+                        <li>Teams: 3-5 members</li>
+                        <li>Prize: $3000</li>
+                    </ul>
+                </div>
+                <div class="event-card">
+                    <h3>App Development</h3>
+                    <p>Create innovative mobile applications.</p>
+                    <ul>
+                        <li>Theme: Social Good</li>
+                        <li>Teams: 2-4 members</li>
+                        <li>Prize: $1800</li>
+                    </ul>
+                </div>
+                <div class="event-card">
+                    <h3>Cybersecurity CTF</h3>
+                    <p>Capture The Flag competition for security enthusiasts.</p>
+                    <ul>
+                        <li>Categories: Web, Crypto, Forensics</li>
+                        <li>Teams: 1-3 members</li>
+                        <li>Prize: $2200</li>
+                    </ul>
+                </div>
+                <div class="event-card">
+                    <h3>Data Science Challenge</h3>
+                    <p>Analyze datasets and build predictive models.</p>
+                    <ul>
+                        <li>Dataset: Real-world business data</li>
+                        <li>Teams: 1-2 members</li>
+                        <li>Prize: $1700</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Schedule Page -->
+        <div id="schedule" class="page">
+            <h2>Event Schedule & Results</h2>
+            
+            <h3>Day 1 - March 15, 2024</h3>
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Event</th>
+                        <th>Venue</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>09:00 - 10:00</td>
+                        <td>Registration & Inauguration</td>
+                        <td>Main Auditorium</td>
+                        <td>Scheduled</td>
+                    </tr>
+                    <tr>
+                        <td>10:30 - 13:30</td>
+                        <td>Code Wars - Prelims</td>
+                        <td>Computer Lab A</td>
+                        <td>Scheduled</td>
+                    </tr>
+                    <tr>
+                        <td>14:00 - 17:00</td>
+                        <td>AI Hackathon Kickoff</td>
+                        <td>Innovation Hub</td>
+                        <td>Scheduled</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Day 2 - March 16, 2024</h3>
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Event</th>
+                        <th>Venue</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>09:00 - 12:00</td>
+                        <td>Robo Race - Qualifiers</td>
+                        <td>Robotics Arena</td>
+                        <td>Scheduled</td>
+                    </tr>
+                    <tr>
+                        <td>13:00 - 16:00</td>
+                        <td>App Development</td>
+                        <td>Development Lab</td>
+                        <td>Scheduled</td>
+                    </tr>
+                    <tr>
+                        <td>16:30 - 18:30</td>
+                        <td>Cybersecurity Workshop</td>
+                        <td>Seminar Hall 2</td>
+                        <td>Scheduled</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Previous Results (2023)</h3>
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th>Event</th>
+                        <th>First Place</th>
+                        <th>Second Place</th>
+                        <th>Third Place</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Code Wars</td>
+                        <td>Team Alpha (92 pts)</td>
+                        <td>Team Beta (85 pts)</td>
+                        <td>Team Gamma (78 pts)</td>
+                    </tr>
+                    <tr>
+                        <td>Robo Race</td>
+                        <td>Team Mech (1:32s)</td>
+                        <td>Team Gear (1:45s)</td>
+                        <td>Team Bolt (1:52s)</td>
+                    </tr>
+                    <tr>
+                        <td>AI Hackathon</td>
+                        <td>Team Innovate</td>
+                        <td>Team Create</td>
+                        <td>Team Build</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Registration Page -->
+        <div id="register" class="page">
+            <h2>Participant Registration</h2>
+            <p>Register for your preferred events below. All fields are required.</p>
+            
+            <form id="registration-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="college">College/Institution *</label>
+                        <input type="text" id="college" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="course">Course/Program *</label>
+                        <input type="text" id="course" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="year">Year of Study *</label>
+                        <select id="year" class="form-control" required>
+                            <option value="">Select Year</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                            <option value="5">Postgraduate</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Events to Participate In *</label>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.5rem;">
+                        <label><input type="checkbox" name="events" value="code_wars"> Code Wars</label>
+                        <label><input type="checkbox" name="events" value="robo_race"> Robo Race</label>
+                        <label><input type="checkbox" name="events" value="ai_hackathon"> AI Hackathon</label>
+                        <label><input type="checkbox" name="events" value="app_dev

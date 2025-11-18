@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Travel Agency - Gallery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Travel Gallery</h1>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="packages.html">Packages</a>
+  <a href="booking.html">Booking</a>
+  <a href="gallery.html" class="active">Gallery</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<section id="gallery" class="gallery">
+  <img src="images/goabeach.jpg" 
+       data-large="images/goabeach.jpg" 
+       alt="Goa Beach" 
+       title="Sunny Goa Beach">
+
+  <img src="images/Paris.jpg" 
+       data-large="images/Paris.jpg" 
+       alt="Paris Eiffel" 
+       title="Eiffel Tower at Sunset">
+
+  <img src="images/mountains.jpg" 
+       data-large="images/mountains.jpg" 
+       alt="Mountains" 
+       title="Himalayan Adventure">
+</section>
+
+
+<!-- Modal -->
+<div id="imgModal" class="modal">
+  <span class="close">&times;</span>
+  <img id="modalImg" alt="">
+  <div id="caption"></div>
+</div>
+
+<footer>
+  <p>&copy; 2025 Wanderlust Travels</p>
+</footer>
+
+<script src="js/gallery.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

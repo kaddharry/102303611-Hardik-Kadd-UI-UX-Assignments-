@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <style>
+        /* Animated Background */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57, #ff9ff3, #54a0ff);
+            background-size: 600% 600%;
+            animation: gradientShift 20s ease infinite;
+            transition: all 0.3s ease;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            16.67% { background-position: 100% 50%; }
+            33.33% { background-position: 100% 100%; }
+            50% { background-position: 0% 100%; }
+            66.67% { background-position: 0% 50%; }
+            83.33% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Dark mode toggle for better UX */
+        body.dark-mode {
+            background: linear-gradient(45deg, #2c3e50, #34495e, #4a6741, #5d6d7e, #7f8c8d, #95a5a6, #bdc3c7);
+            background-size: 600% 600%;
+            animation: gradientShift 20s ease infinite;
+            color: #ecf0f1;
+        }
+
+        body.dark-mode .task {
+            background: rgba(52, 73, 94, 0.8);
+            border-color: #34495e;
+            color: #ecf0f1;
+        }
+
+        body.dark-mode .task.completed {
+            color: #bdc3c7;
+        }
+
+        body.dark-mode form input,
+        body.dark-mode form textarea {
+            background: #34495e;
+            color: #ecf0f1;
+            border-color: #4a6741;
+        }
+
+        /* Header */
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode h1 {
+            color: #ecf0f1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .dark-toggle {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .dark-toggle:hover {
+            background: #2980b9;
+        }
+
+        /* Form */
+        form {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode form {
+            background: rgba(52, 73, 94, 0.9);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        form input,
+        form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+
+        form input:focus,
+        form textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        form textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        #addBtn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s ease;
+        }
+
+        #addBtn:hover {
+            background: #219a52;
+        }
+
+        #addBtn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        /* Task List */
+        #taskList {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .task {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            animation: slideIn 0.3s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.dark-mode .task {
+            background: rgba(52, 73, 94, 0.9);
+            border-color: #34495e;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .task:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+
+        .task h3 {
+            margin: 0 0 10px 0;
+            color: #2c3e50;
+            font-size: 1.4em;
+        }
+
+        body.dark-mode .task h3 {
+            color: #ecf0f1;
+        }
+
+        .task p {
+            margin: 0 0 15px 0;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        body.dark-mode .task p {
+            color: #bdc3c7;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: #95a5a6 !important;
+            opacity: 0.7;
+        }
+
+        .task-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .task button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+
+        .complete-btn {
+            background: #f39c12;
+            color: white;
+        }
+
+        .complete-btn:hover {
+            background: #e67e22;
+        }
+
+        .complete-btn.completed {
+            background: #27ae60;
+        }
+
+        .complete-btn.completed:hover {
+            background: #219a52;
+        }
+
+        .edit-btn {
+            background: #3498db;
+            color: white;
+        }
+
+        .edit-btn:hover {
+            background: #2980b9;
+        }
+
+        .edit-btn.saving {
+            background: #27ae60;
+        }
+
+        .delete-btn {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .delete-btn:hover {
+            background: #c0392b;
+        }
+
+        /* Edit Mode */
+        .editing .task-content {
+            display: none;
+        }
+
+        .editing .edit-fields {
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .edit-fields input,
+        .edit-fields textarea {
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border: 2px solid #ddd;
+        }
+
+        body.dark-mode .edit-fields input,
+        body.dark-mode .edit-fields textarea {
+            background: #34495e;
+            border-color: #4a6741;
+            color: #ecf0f1;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+            padding: 40px;
+            display: none;
+        }
+
+        body.dark-mode .empty-state {
+            color: #95a5a6;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .controls {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .task-buttons {
+                flex-direction: column;
+            }
+
+            .task button {
+                width: 100%;
+            }
+        }
+
+        /* Accessibility */
+        button:focus {
+            outline: 2px solid #3498db;
+            outline-offset: 2px;
+        }
+
+        input:focus, textarea:focus {
+            outline: 2px solid #3498db;
+        }
+    </style>
+</head>
+<body>
+    <h1>To-Do List</h1>
+    
+    <div class="controls">
+        <button class="dark-toggle" id="darkToggle">🌙 Dark Mode</button>
+    </div>
+
+    <form id="taskForm">
+        <input type="text" id="titleInput" placeholder="Enter task title..." required maxlength="100">
+        <textarea id="descInput" placeholder="Enter task description (optional)..." maxlength="500"></textarea>
+        <button type="submit" id="addBtn">Add Task</button>
+    </form>
+
+    <div id="emptyState" class="empty-state">No tasks yet. Add one to get started! 🎯</div>
+    <div id="taskList"></div>
+
+    <script>
+        // Data Management
+        let tasks = JSON.parse(localStorage.getItem('todoTasks')) || [];
+        let nextId = parseInt(localStorage.getItem('todoNextId')) || 1;
+
+        const form = document.getElementById('taskForm');
+        const taskList = document.getElementById('taskList');
+        const emptyState = document.getElementById('emptyState');
+        const titleInput = document.getElementById('titleInput');
+        const descInput = document.getElementById('descInput');
+        const addBtn = document.getElementById('addBtn');
+        const darkToggle = document.getElementById('darkToggle');
+
+        // Dark Mode Toggle
+        darkToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            darkToggle.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+            localStorage.setItem('darkMode', isDark);
+        });
+
+        // Load Dark Mode Preference
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark-mode');
+            darkToggle.textContent = '☀️ Light Mode';
+        }
+
+        // Form Validation
+        titleInput.addEventListener('input', validateForm);
+        descInput.addEventListener('input', validateForm);
+
+        function validateForm() {
+            const title = titleInput.value.trim();
+            addBtn.disabled = !title;
+        }
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const title = titleInput.value.trim();
+            const description = descInput.value.trim();
+            if (title) {
+                addTask(title, description);
+                titleInput.value = '';
+                descInput.value = '';
+                validateForm();
+            }
+        });
+
+        function saveTasks() {
+            localStorage.setItem('todoTasks', JSON.stringify(tasks));
+            localStorage.setItem('todoNextId', nextId.toString());
+        }
+
+        function loadTasks() {
+            taskList.innerHTML = '';
+            if (tasks.length === 0) {
+                emptyState.style.display = 'block';
+                return;
+            }
+            emptyState.style.display = 'none';
+            tasks.forEach(taskData => {
+                createTaskElement(taskData);
+            });
+        }
+
+        function addTask(title, description, id = nextId++, completed = false) {
+            const taskData = { id, title, description, completed };
+            tasks.push(taskData);
+            saveTasks();
+            createTaskElement(taskData);
+            emptyState.style.display = 'none';
+        }
+
+        function createTaskElement(taskData) {
+            const taskDiv = document.createElement('div');
+            taskDiv.classList.add('task');
+            taskDiv.dataset.id = taskData.id;
+
+            const taskContent = document.createElement('div');
+            taskContent.classList.add('task-content');
+
+            const taskTitle = document.createElement('h3');
+            taskTitle.textContent = taskData.title;
+            if (taskData.completed) {
+                taskTitle.classList.add('completed');
+            }
+
+            const taskDesc = document.createElement('p');
+            taskDesc.textContent = taskData.description || 'No description.';
+            if (taskData.completed) {
+                taskDesc.classList.add('completed');
+            }
+
+            taskContent.appendChild(taskTitle);
+            taskContent.appendChild(taskDesc);
+
+            const taskButtons = document.createElement('div');
+            taskButtons.classList.add('task-buttons');
+
+            const completeBtn = document.createElement('button');
+            completeBtn.classList.add('complete-btn');
+            completeBtn.textContent = taskData.completed ? 'Mark as Incomplete' : 'Mark as Completed';
+            if (taskData.completed) completeBtn.classList.add('completed');
+
+            const editBtn = document.createElement('button');
+            editBtn.classList.add('edit-btn');
+            editBtn.textContent = 'Edit';
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.classList.add('delete-btn');
+            deleteBtn.textContent = 'Delete';
+
+            // Edit Fields (initially hidden)
+            const editFields = document.createElement('div');
+            editFields.classList.add('edit-fields');
+            editFields.style.display = 'none';
+
+            const titleEditInput = document.createElement('input');
+            titleEditInput.type = 'text';
+            titleEditInput.value = taskData.title;
+            titleEditInput.required = true;
+            titleEditInput.maxLength = 100;
+
+            const descEditInput = document.createElement('textarea');
+            descEditInput.value = taskData.description || '';
+            descEditInput.maxLength = 500;
+
+            editFields.appendChild(titleEditInput);
+            editFields.appendChild(descEditInput);
+
+            // Completion Toggle
+            completeBtn.addEventListener('click', () => {
+                taskData.completed = !taskData.completed;
+                taskTitle.classList.toggle('completed', taskData.completed);
+                taskDesc.classList.toggle('completed', taskData.completed);
+                completeBtn.textContent = taskData.completed ? 'Mark as Incomplete' : 'Mark as Completed';
+                completeBtn.classList.toggle('completed', taskData.completed);
+                saveTasks();
+            });
+
+            // Delete
+            deleteBtn.addEventListener('click', () => {
+                if (confirm('Are you sure you want to delete this task?')) {
+                    tasks = tasks.filter(t => t.id !== taskData.id);
+                    taskDiv.style.animation = 'slideIn 0.3s ease-out reverse';
+                    setTimeout(() => {
+                        taskDiv.remove();
+                        saveTasks();
+                        loadTasks(); // Reload to update empty state
+                    }, 300);
+                }
+            });
+
+            // Edit/Save
+            editBtn.addEventListener('click', () => {
+                if (editBtn.textContent === 'Edit') {
+                    // Enter edit mode
+                    taskContent.style.display = 'none';
+                    editFields.style.display = 'block';
+                    editBtn.textContent = 'Save';
+                    editBtn.classList.add('saving');
+                    titleEditInput.focus();
+                } else {
+                    // Save changes
+                    const newTitle = titleEditInput.value.trim();
+                    const newDesc = descEditInput.value.trim();
+                    if (newTitle) {
+                        taskData.title = newTitle;
+                        taskData.description = newDesc;
+                        taskTitle.textContent = newTitle;
+                        taskDesc.textContent = newDesc || 'No description.';
+                        taskContent.style.display = 'block';
+                        editFields.style.display = 'none';
+                        editBtn.textContent = 'Edit';
+                        editBtn.classList.remove('saving');
+
+                        // Reapply completion styles
+                        taskTitle.classList.toggle('completed', taskData.completed);
+                        taskDesc.classList.toggle('completed', taskData.completed);
+                        completeBtn.textContent = taskData.completed ? 'Mark as Incomplete' : 'Mark as Completed';
+                        completeBtn.classList.toggle('completed', taskData.completed);
+
+                        saveTasks();
+                    } else {
+                        alert('Task title cannot be empty!');
+                        titleEditInput.focus();
+                    }
+                }
+            });
+
+            // Assemble
+            taskButtons.appendChild(completeBtn);
+            taskButtons.appendChild(editBtn);
+            taskButtons.appendChild(deleteBtn);
+
+            taskDiv.appendChild(taskContent);
+            taskDiv.appendChild(editFields);
+            taskDiv.appendChild(taskButtons);
+
+            taskList.appendChild(taskDiv);
+        }
+
+        // Initial Load
+        validateForm();
+        loadTasks();
+    </script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>My Portfolio</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #bbf9ff;
+      color: #333;
+    }
+
+    header {
+      background-color: #333;
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+    }
+
+    nav {
+      background-color: #444;
+      text-align: center;
+      padding: 10px;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100%;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+
+
+    }
+
+    nav a:hover {
+      font-family: "Genema";
+      text-decoration: underline;
+      font-weight: bold;
+    }
+
+    section {
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      margin-bottom: 20px;
+      border-radius: 8px;
+    }
+
+    #about img {
+      float: right;
+      margin-left: 20px;
+      border-radius: 20%;
+      width: 150px;
+      height: 150px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      line-height: normal;
+      stroke-linecap: square;
+    }
+
+    table,
+    th,
+    td {
+      border: 1px solid #ccc;
+    }
+
+    th,
+    td {
+      padding: 10px;
+      text-align: center;
+    }
+
+    ul,
+    ol {
+      margin-left: 20px;
+    }
+
+    ul li::marker {
+      color: #007BFF;
+    }
+
+    footer {
+      text-align: center;
+      background-color: #333;
+      color: white;
+      padding: 15px;
+    }
+
+    .project img {
+      max-width: 100%;
+      height: auto;
+      margin-top: 10px;
+      border-radius: 5px;
+    }
+
+    .contact a {
+      display: inline-block;
+      margin: 5px 10px;
+      color: #007BFF;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h2></h2>
+    <h1 align="center">Hardik Kadd</h1>
+    <h2 align="center">Computer Engineering Student | TIET</h2>
+  </header>
+  <hr>
+  <nav>
+    <a href="#about"> About Me</a>
+    <a href="#education"> Education</a>
+    <a href="#skills"> Skills</a>
+    <a href="#projects"> Projects</a>
+    <a href="#contact"> Contact</a>
+  </nav>
+  <section id="about">
+    <img src="https://www.kindpng.com/picc/m/722-7221920_placeholder-profile-image-placeholder-png-transparent-png.png"
+      alt="Pfp title = " Placeholder">
+    <h2>About Me</h2>
+    <p>
+      Hello! I'm <strong>Hardik Kadd</strong>, a passionate <b>web developer</b> and a <i>problem
+        solver</i>. I
+      love <u>building responsive websites</u> and learning new technologies.
+      <mark>Currently pursuing B.Tech in Computer Science</mark>.
+    </p>
+
+  </section>
+  <section id="education">
+    <h2>Education</h2>
+    <table>
+      <tr>
+        <th>Degree</th>
+        <th>Institution</th>
+        <th>Year</th>
+        <th>Grade</th>
+      </tr>
+      <tr>
+        <td rowspan="2">B.Tech</td>
+        <td>TIET University</td>
+        <td>2023-2027</td>
+        <td>8.61 CGPA</td>
+      </tr>
+      <tr>
+        <td colspan="3">Specialization in Web Development</td>
+      </tr>
+      <tr>
+        <td>12th Grade</td>
+        <td>SRAPS School</td>
+        <td>2023</td>
+        <td>94.33%</td>
+      </tr>
+      <tr>
+        <td>10th Grade</td>
+        <td>SRAPS School</td>
+        <td>2021</td>
+        <td>94.2%</td>
+      </tr>
+    </table>
+  </section>
+  <section id="skills">
+    <h2>Skills</h2>
+    <ul>
+      <li>HTML, CSS, JavaScript</li>
+      <li>React.js, Node.js</li>
+      <li>Python, C++</li>
+      <li>Git & GitHub</li>
+    </ul>
+  </section>
+  <section id="projects">
+    <h2>Projects</h2>
+    <ol>
+      <li>
+        <b>Portfolio Website</b> — A personal website built using HTML, CSS, and JS.
+        <br>
+        <a href="https://github.com/johndoe/portfolio" target="_blank">GitHub Link</a>
+      </li>
+      <li class="project">
+        <b>MoodMusic</b> — A mood-based music recommender app built with MERN stack.
+        <br>
+        <a href="https://github.com/johndoe/moodmusic" target="_blank">View on GitHub</a>
+        <br>
+        <!-- <img src="https://via.placeholder.com/400x200" alt="MoodMusic Project Image" title="MoodMusic"> -->
+      </li>
+    </ol>
+  </section>
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:hkadd@example.com">hardikkadd@example.com</a></p>
+    <div class="contact">
+      <a href="https://linkedin.com/in/hardik%kadd" target="_blank">see me on LinkedIn</a>
+      <a href="https://github.com/hardik%kadd" target="_blank">watch my projects in GitHub</a>
+    </div>
+  </section>
+  <footer>
+    <p>Made by <i>Hardik Kadd</i></p>
+  </footer>
+
+</body>
+
+</html>

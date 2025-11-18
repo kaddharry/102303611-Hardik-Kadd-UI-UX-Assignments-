@@ -1,0 +1,205 @@
+/* ===== General Reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background: #f4f6fb;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ===== Header ===== */
+header {
+    background: linear-gradient(135deg, #004080, #007bff);
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+    border-bottom: 4px solid #0056b3;
+}
+
+header h1::first-letter {
+    color: #ffd700; /* pseudo-element */
+    font-size: 1.2em;
+}
+
+/* ===== Navigation ===== */
+nav {
+    background: #0056b3;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 12px 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 8px 15px;
+    font-weight: 500;
+    font-size: 1.05em;
+    transition: color 0.3s ease;
+}
+
+nav a:hover, nav a:focus { /* pseudo-class */
+    color: #ffd700;
+}
+
+/* ===== Page Container ===== */
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* ===== Home Video Section ===== */
+.video-section {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.video-section video {
+    width: 100%;
+    max-width: 800px;
+    border-radius: 12px;
+    border: 4px solid #004080;
+}
+
+/* ===== Event List (Flexbox) ===== */
+.events-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.events-list li {
+    background: #f1f5ff;
+    padding: 12px;
+    flex: 1 1 calc(45% - 20px);
+    border-left: 5px solid #007bff;
+    border-radius: 6px;
+    list-style: none;
+}
+
+/* ===== Schedule Table ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #fdfdfd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th {
+    background: #004080;
+    color: white;
+    padding: 12px;
+    text-transform: uppercase;
+    font-size: 0.95em;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:nth-child(even) {
+    background: #f1f5ff;
+}
+
+/* ===== Registration Form ===== */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+form label {
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+form input[type="text"],
+form input[type="email"],
+form select {
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+    transition: border 0.3s;
+}
+
+form input:focus, form select:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+form button {
+    margin-top: 20px;
+    padding: 12px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+form button:hover {
+    background: #0056b3;
+}
+
+/* ===== Gallery (Grid Layout) ===== */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.gallery img {
+    width: 100%;
+    border-radius: 10px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+/* ===== Contact Links ===== */
+.container a[href^="http"] { /* attribute selector */
+    color: #007bff;
+    font-weight: bold;
+}
+
+.container a:hover {
+    text-decoration: underline;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2em;
+    }
+
+    .events-list {
+        flex-direction: column;
+    }
+
+    .video-section video {
+        max-width: 100%;
+    }
+}
